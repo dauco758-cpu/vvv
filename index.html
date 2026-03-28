@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Auth UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #5a67d8;
+    }
+    .link {
+      text-align: center;
+      margin-top: 10px;
+      cursor: pointer;
+      color: #667eea;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body><div class="container">  <!-- LOGIN -->  <div id="login">
+    <h2>Đăng nhập</h2>
+    <input type="text" id="loginUser" placeholder="Tên đăng nhập">
+    <input type="password" id="loginPass" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+    <div class="link" onclick="show('register')">Tạo tài khoản</div>
+    <div class="link" onclick="show('forgot')">Quên mật khẩu?</div>
+  </div>  <!-- REGISTER -->  <div id="register" class="hidden">
+    <h2>Đăng ký</h2>
+    <input type="text" id="regUser" placeholder="Tên đăng nhập">
+    <input type="password" id="regPass" placeholder="Mật khẩu">
+    <button onclick="register()">Đăng ký</button>
+    <div class="link" onclick="show('login')">Đã có tài khoản?</div>
+  </div>  <!-- FORGOT -->  <div id="forgot" class="hidden">
+    <h2>Quên mật khẩu</h2>
+    <input type="text" id="forgotUser" placeholder="Nhập username">
+    <button onclick="forgot()">Lấy lại mật khẩu</button>
+    <div class="link" onclick="show('login')">Quay lại đăng nhập</div>
+  </div></div><script>
+  function show(id) {
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('register').classList.add('hidden');
+    document.getElementById('forgot').classList.add('hidden');
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function register() {
+    const user = document.getElementById('regUser').value;
+    const pass = document.getElementById('regPass').value;
+    if(!user || !pass) return alert('Nhập đủ thông tin');
+    localStorage.setItem(user, pass);
+    alert('Đăng ký thành công');
+    show('login');
+  }
+
+  function login() {
+    const user = document.getElementById('loginUser').value;
+    const pass = document.getElementById('loginPass').value;
+    const saved = localStorage.getItem(user);
